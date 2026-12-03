@@ -1,0 +1,305 @@
+/* Hero principal Bento Fintech */
+.fluxy-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 20px 18px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #064e3b 0%, #059669 65%, #10b981 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-hero);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.fluxy-hero-card.is-shield {
+  background: linear-gradient(145deg, #0c4a6e 0%, #0284c7 65%, #38bdf8 100%);
+}
+
+.fluxy-hero-card.is-cautious {
+  background: linear-gradient(145deg, #78350f 0%, #d97706 70%, #f59e0b 100%);
+}
+
+[data-theme="dark"] .fluxy-hero-card {
+  background: linear-gradient(145deg, #242424 0%, #171717 100%);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .fluxy-hero-card.is-shield {
+  background: linear-gradient(145deg, #162836 0%, #14191f 100%);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+[data-theme="dark"] .fluxy-hero-card.is-cautious {
+  background: linear-gradient(145deg, #2b2113 0%, #1a1714 100%);
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+/* Fila superior: Monto a la izquierda + Avatar SVG único a la derecha */
+.fluxy-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.fluxy-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fluxy-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .fluxy-eyebrow {
+  color: var(--muted);
+}
+
+.fluxy-hero-amount {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.fluxy-hero-subline {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .fluxy-hero-subline {
+  color: var(--muted);
+}
+
+/* Avatar SVG único (Anillo + Fluxy) */
+.fluxy-avatar {
+  flex-shrink: 0;
+  display: block;
+}
+
+.fluxy-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 5;
+}
+
+.fluxy-ring-fill {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+}
+
+[data-theme="dark"] .fluxy-ring-fill {
+  stroke: #34d399;
+}
+
+.fluxy-hero-card.is-shield .fluxy-ring-fill {
+  stroke: #7dd3fc;
+}
+
+.fluxy-hero-card.is-cautious .fluxy-ring-fill {
+  stroke: #fbbf24;
+}
+
+/* Barra inferior integrada dentro del Hero */
+.fluxy-hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .fluxy-hero-footer {
+  background: #242424;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.fluxy-footer-text {
+  margin: 0;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .fluxy-footer-text {
+  color: #ededed;
+}
+
+.fluxy-days-pill {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .fluxy-days-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.fluxy-hero-card.is-shield .fluxy-days-pill {
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.fluxy-hero-card.is-cautious .fluxy-days-pill {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+}
+
+/* Banner de Cupo Completado / Modo Escudo */
+.shield-status-card {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid #bae6fd;
+  box-shadow: var(--shadow-sm);
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] .shield-status-card {
+  background: linear-gradient(135deg, #16242f 0%, #1a1a1a 100%);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.shield-status-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px -4px rgba(2, 132, 199, 0.5);
+}
+
+.shield-status-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.shield-status-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0c4a6e;
+  letter-spacing: -0.2px;
+}
+
+[data-theme="dark"] .shield-status-title {
+  color: #e0f2fe;
+}
+
+.shield-status-desc {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #0369a1;
+}
+
+[data-theme="dark"] .shield-status-desc {
+  color: #94a3b8;
+}
+
+.shield-status-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.14);
+  color: #0284c7;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .shield-status-badge {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+
+/* Animaciones */
+.mood-happy .fluxy-body-group {
+  animation: float 2.5s ease-in-out infinite alternate;
+}
+
+.mood-balanced .fluxy-body-group {
+  animation: idle 3s ease-in-out infinite alternate;
+}
+
+.mood-cautious .fluxy-body-group {
+  animation: shudder 4s ease-in-out infinite;
+}
+
+.mood-shield .fluxy-body-group {
+  animation: shieldGuard 2.4s ease-in-out infinite alternate;
+}
+
+.fluxy-shield {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shieldPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes shieldGuard {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+@keyframes shieldPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+
+@keyframes idle {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-1.5px); }
+}
+
+@keyframes shudder {
+  0%, 90%, 100% { transform: translateX(0); }
+  93% { transform: translateX(-0.6px); }
+  95% { transform: translateX(0.6px); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

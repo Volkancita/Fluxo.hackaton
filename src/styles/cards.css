@@ -1,0 +1,332 @@
+/* =========================================
+   Tarjetas base, métricas y filas Bento
+   ========================================= */
+.card,
+.overview-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 20px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.overview-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.overview-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.overview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.overview-col-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.overview-col-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.4px;
+}
+
+.overview-col-val.accent {
+  color: var(--primary);
+}
+
+/* Cajas de estadísticas (2 columnas) */
+.stat-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.stat-value.accent {
+  color: var(--primary);
+}
+
+.stat-sub {
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Medidor diario de progreso */
+.daily-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.daily-meter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.daily-meter-top strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.daily-meter-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.daily-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent-mint) 100%);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Filas y Chips estilo Bento */
+.bento-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.bento-row {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.bento-row:hover {
+  transform: translateY(-1px);
+}
+
+.bento-row--compact {
+  padding: 12px 14px;
+}
+
+.bento-row--flat {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.bento-row--mint  { --dot-bg: rgba(16, 185, 129, 0.16); --dot-fg: #10b981; }
+.bento-row--amber { --dot-bg: rgba(251, 191, 36, 0.18); --dot-fg: #f59e0b; }
+.bento-row--sky   { --dot-bg: rgba(56, 189, 248, 0.18); --dot-fg: #0ea5e9; }
+.bento-row--rose  { --dot-bg: rgba(251, 113, 133, 0.16); --dot-fg: #f43f5e; }
+
+.bento-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dot-bg, var(--primary-soft));
+  color: var(--dot-fg, var(--primary));
+  flex-shrink: 0;
+}
+
+.bento-dot-btn {
+  border: none;
+  cursor: pointer;
+}
+
+.bento-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.bento-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bento-title--done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.bento-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.bento-chip-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bento-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.bento-chip.pos {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--primary);
+}
+
+.bento-chip.neg {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.bento-chip--btn {
+  border: none;
+}
+
+.bento-chip--danger {
+  border: none;
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.hero-compact {
+  padding: 22px 20px;
+  align-items: center;
+  text-align: center;
+}
+
+/* ========================================= ⋆｡°✩
+   Encabezado exclusivo de secciones (Ahorros, Simular, Ajustes)
+  ⋆｡°✩ ========================================= */
+.section-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 22px 20px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-hero);
+}
+
+[data-theme="dark"] .section-hero {
+  background: var(--surface);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+
+.hero-icon-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+[data-theme="dark"] .hero-icon-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.section-hero-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .section-hero-eyebrow {
+  color: var(--muted);
+}
+
+.section-hero-amount {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.08;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .section-hero-amount {
+  color: var(--text);
+}
+
+.section-hero-subline {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 280px;
+}
+
+[data-theme="dark"] .section-hero-subline {
+  color: var(--muted);
+}

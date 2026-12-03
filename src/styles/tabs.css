@@ -1,0 +1,212 @@
+/* =========================================
+   Contenedores de pestañas (Ahorros, Simular, Ajustes)
+   ========================================= */
+.tab-content,
+.tab-panel,
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.tab-content .card,
+.tab-panel .card,
+.stack .card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.tab-content .card-title,
+.tab-panel .card-title,
+.stack .card-title {
+  text-align: left;
+}
+
+/* =========================================
+   Hero directo sobre degradado verde
+   ========================================= */
+.fintech-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 4px 4px;
+  color: #ffffff;
+}
+
+.hero-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+  box-shadow: 0 12px 24px rgba(6, 78, 59, 0.24);
+  animation: pulseBadge 3.5s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+[data-theme="dark"] .hero-avatar {
+  background: #113329;
+  color: #34d399;
+}
+
+.hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-amount {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+}
+
+/* =========================================
+   Simulador (TabSimular)
+   ========================================= */
+.sim-result {
+  margin-top: 14px;
+  background: var(--primary-soft);
+  border: 1px solid rgba(5, 150, 105, 0.24);
+  border-radius: 18px;
+  padding: 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--primary-deep);
+  text-align: left;
+  animation: fadeUp 0.28s ease;
+}
+
+[data-theme="dark"] .sim-result {
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #d1fae5;
+}
+
+/* =========================================
+   Ahorros (TabAhorros)
+   ========================================= */
+.savings-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-hero);
+}
+
+[data-theme="dark"] .savings-hero {
+  border-color: rgba(52, 211, 153, 0.22);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .badge {
+  color: var(--primary-deep);
+}
+
+.big-number {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 10px 0 6px;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.hero-note {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.savings-hero .hero-note {
+  margin: 0;
+  text-align: center;
+}
+
+.savings-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  text-align: left;
+}
+
+.savings-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(5, 150, 105, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.savings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
