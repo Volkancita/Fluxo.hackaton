@@ -1,11 +1,11 @@
-/* Barra de navegación inferior flotante con transición líquida */
+/* Barra de navegación inferior flotante con transición líquida (4 tabs) */
 .bottom-nav-wrapper {
   position: fixed;
-  bottom: 18px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 450px;
+  width: calc(100% - 28px);
+  max-width: 410px;
   height: 70px;
   border-radius: 999px;
   background: var(--surface);
@@ -15,11 +15,18 @@
   overflow: hidden;
 }
 
+@media (min-width: 768px) {
+  .bottom-nav-wrapper {
+    bottom: 20px;
+    max-width: 440px;
+  }
+}
+
 .bottom-nav-blob-layer {
   position: absolute;
   inset: 6px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   filter: url(#liquid-tab-filter);
   pointer-events: none;
 }
@@ -51,11 +58,13 @@
   height: 100%;
   padding: 6px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
 }
 
 .bottom-nav-btn {
+  width: 100%;
+  min-width: 0;
   background: transparent;
   border: none;
   height: 100%;
@@ -68,6 +77,9 @@
   font-family: inherit;
   font-size: 0.68rem;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
   transition: color 0.25s ease, transform 0.25s ease;
 }
@@ -80,27 +92,4 @@
 
 [data-theme="dark"] .bottom-nav-btn.active {
   color: #06281e;
-}
-
-.bottom-nav {
-  width: 100%;
-  max-width: 540px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding-bottom: calc(10px + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 768px) {
-  .bottom-nav {
-    bottom: 16px;
-    max-width: 640px;
-    border-radius: 24px;
-  }
-}
-
-.bottom-nav button {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
