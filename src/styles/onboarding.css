@@ -4,7 +4,7 @@
   width: 100%;
   max-width: 100vw;
   box-sizing: border-box;
-  background: var(--bg);
+  background: linear-gradient(160deg, #064e3b 0%, #059669 48%, #34d399 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,20 +15,24 @@
   z-index: 100;
 }
 
-.onboarding-screen::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 56%;
-  background: linear-gradient(155deg, #064e3b 0%, #059669 52%, #10b981 100%);
-  z-index: 0;
-  pointer-events: none;
+[data-theme="dark"] .onboarding-screen {
+  background: linear-gradient(160deg, #02130e 0%, #064e3b 52%, #059669 100%);
 }
 
-[data-theme="dark"] .onboarding-screen::before {
-  background: linear-gradient(155deg, #021a13 0%, #064e3b 58%, #047857 100%);
+.onboarding-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.onboarding-waves svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .onboarding-content {
@@ -118,6 +122,11 @@
   line-height: 46px;
   -webkit-appearance: none;
   appearance: none;
+}
+
+.onboarding-card input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.75;
+  cursor: pointer;
 }
 
 .onboarding-optional {
