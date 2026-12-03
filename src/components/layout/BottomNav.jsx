@@ -5,7 +5,7 @@ const TABS = [
   { id: 'hoy', label: 'Hoy', Icon: Home },
   { id: 'fijos', label: 'Fijos', Icon: CalendarClock },
   { id: 'ahorros', label: 'Ahorros', Icon: PiggyBank },
-  { id: 'simular', label: 'Simular', Icon: Calculator },
+//  { id: 'simular', label: 'Simular', Icon: Calculator },
   { id: 'ajustes', label: 'Ajustes', Icon: SlidersHorizontal },
 ];
 
