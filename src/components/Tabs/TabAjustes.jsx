@@ -111,13 +111,13 @@ export default function TabAjustes({
       )}
 
       {radar && (
-        <section className="card form-col" aria-label="Radar de Tentación">
+        <section className="card form-col" aria-label="Radar">
           <div className="bento-row bento-row--amber bento-row--flat">
             <span className="bento-dot">
               <Radar size={20} strokeWidth={2.2} />
             </span>
             <div className="bento-info">
-              <span className="bento-title">Radar de Tentación (GPS)</span>
+              <span className="bento-title">Radar (GPS)</span>
               <span className="bento-sub">
                 {radar.activo
                   ? 'Activo: alerta al permanecer en comercios'
