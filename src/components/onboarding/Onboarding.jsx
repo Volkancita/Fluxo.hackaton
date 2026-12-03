@@ -1,6 +1,15 @@
 import { useState, useRef } from 'react';
 import { getDefaultCobroDate, todayISO, nowLabel } from '@/utils/fluxoUtils';
+import { FluxyMascot } from '@/components/Tabs/FluxyBuddy';
 import CoinBurstButton from './CoinBurstButton';
+
+const FLUXY_WELCOME_MOOD = {
+  type: 'happy',
+  color: '#34d399',
+  darkColor: '#047857',
+  cheeks: '#fda4af',
+  text: 'Fluxy',
+};
 
 export default function Onboarding({ onComplete }) {
   const [saldo, setSaldo] = useState('');
@@ -74,27 +83,7 @@ export default function Onboarding({ onComplete }) {
       <div className="onboarding-content">
         <div className="onboarding-brand">
           <div className="brand-square" aria-hidden="true">
-            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
-              <defs>
-                <linearGradient id="fluxoGrad" x1="6" y1="8" x2="42" y2="40" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#064e3b" />
-                  <stop offset="0.55" stopColor="#059669" />
-                  <stop offset="1" stopColor="#34d399" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M7 18C12 11 19 11 24 18C29 25 36 25 41 18"
-                stroke="url(#fluxoGrad)"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M7 30C12 23 19 23 24 30C29 37 36 37 41 30"
-                stroke="url(#fluxoGrad)"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-            </svg>
+            <FluxyMascot mood={FLUXY_WELCOME_MOOD} size={62} />
           </div>
           <h1 className="onboarding-title">Fluxo</h1>
           <p className="onboarding-tagline">Tu margen diario seguro, sin cuentas difíciles</p>
