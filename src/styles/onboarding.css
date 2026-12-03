@@ -1,13 +1,17 @@
 .onboarding-screen {
   position: fixed;
   inset: 0;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
   background: var(--bg);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 24px 18px;
+  justify-content: flex-start;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
   overflow-y: auto;
+  overflow-x: hidden;
   z-index: 100;
 }
 
@@ -20,18 +24,21 @@
   height: 56%;
   background: linear-gradient(155deg, #064e3b 0%, #059669 52%, #10b981 100%);
   z-index: 0;
+  pointer-events: none;
 }
 
 [data-theme="dark"] .onboarding-screen::before {
   background: linear-gradient(155deg, #021a13 0%, #064e3b 58%, #047857 100%);
 }
 
-
 .onboarding-content {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 400px;
+  min-width: 0;
+  margin: auto 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,6 +51,8 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .brand-square {
@@ -75,26 +84,45 @@
 
 .onboarding-card {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
-  padding: 24px 20px;
+  padding: 24px 18px;
   box-shadow: var(--shadow-hero);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  overflow: visible;
+  overflow: hidden;
+}
+
+.onboarding-card label,
+.onboarding-card input,
+.onboarding-card button {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .onboarding-card input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   height: 46px;
   padding: 0 14px;
   font-size: 16px;
-  line-height: normal;
+  line-height: 46px;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .onboarding-optional {
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -113,4 +141,15 @@
   padding: 14px;
   font-size: 0.96rem;
   margin-top: 4px;
+}
+
+@media (max-width: 390px) {
+  .onboarding-card {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+
+  .onboarding-optional .grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
