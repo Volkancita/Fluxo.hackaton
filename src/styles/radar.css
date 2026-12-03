@@ -128,3 +128,17 @@
 .radar-coords-box strong {
   color: var(--text);
 }
+
+@media (max-width: 380px) {
+  .radar-fluxy-row {
+    gap: 10px;
+  }
+
+  .radar-speech-bubble {
+    padding: 10px 11px;
+  }
+
+  .radar-banner-title {
+    font-size: 0.79rem;
+  }
+}

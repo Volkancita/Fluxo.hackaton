@@ -121,3 +121,81 @@ header {
 .theme-toggle:hover {
   transform: scale(1.05);
 }
+
+/* =========================================
+   Base Responsive & Prevención de Desbordes
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+}
+
+/* En tablets y PC: contenedor más amplio y cómodo */
+@media (min-width: 768px) {
+  .container {
+    max-width: 680px;
+    padding: 28px 24px 112px;
+  }
+}
+
+/* Cifras principales fluidas: nunca se cortan en 360px ni quedan chicas en PC */
+.fluxy-hero-amount,
+.section-hero-amount {
+  font-size: clamp(1.85rem, 7.5vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  word-break: break-word;
+}
+
+/* Grillas de 2 columnas: pasan a 1 columna en pantallas muy angostas (< 380px) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 380px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Evita desborde de textos largos dentro de filas Bento y tarjetas */
+.bento-info,
+.stat-box,
+.overview-col,
+.radar-fluxy-content {
+  min-width: 0;
+}
+
+.bento-title,
+.bento-sub {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Evita zoom automático en inputs al tocar en iOS Safari */
+input,
+select,
+textarea {
+  font-size: 16px;
+  max-width: 100%;
+}
