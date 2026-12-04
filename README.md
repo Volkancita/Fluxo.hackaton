@@ -1,25 +1,48 @@
-# React + Vite
-⠀⠀⠀⠀⠀
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Fluxo — Bienestar financiero cotidiano (⁠◍⁠•⁠ᴗ⁠•⁠◍⁠)⁠✧
 
-## Deploy to Vercel
+**Fluxo** es una aplicación web enfocada en reducir la ansiedad financiera diaria. En lugar de mostrar un saldo bancario total donde está todo mezclado, aparta automáticamente tus gastos fijos y metas de ahorro para responder una sola pregunta con claridad: **¿cuánto puedo gastar hoy sin comprometer mi mes?**
 
-Every push to `main` runs the GitHub Actions workflow in `.github/workflows/deploy-vercel.yml`. It builds the app and deploys the production version to Vercel.
+- **Demo en vivo:** [https://fluxo-zeta-pearl.vercel.app/](https://fluxo-zeta-pearl.vercel.app/)
+- **Autora:** Vanesa Herbas Quispe
 
-Add these repository secrets in **Settings → Secrets and variables → Actions**:
+---
 
-- `VERCEL_TOKEN`: a Vercel access token.
-- `VERCEL_ORG_ID`: the Vercel team or account ID.
-- `VERCEL_PROJECT_ID`: the ID of the Vercel project.
+## El problema que resuelve 
 
-Find the project and organization IDs in the Vercel project's settings, or generate them with `vercel link` locally. If the Vercel Git integration is also enabled for this repository, turn off its automatic production deployments to avoid duplicate deployments.
+Mirar el saldo total en una cuenta bancaria suele generar estrés y decisiones impulsivas, porque ese monto incluye dinero comprometido para alquiler, servicios o ahorros. Las herramientas financieras tradicionales exigen cargar planillas complejas cuando lo que las personas necesitan en su día a día es **tranquilidad mental y visibilidad inmediata**.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades principales
 
-## Expanding the Oxlint configuration
+- **Margen diario seguro:** Calcula en tiempo real cuánto podés gastar hoy dividiendo tu saldo libre real entre los días restantes hasta tu próximo cobro. Si un día gastás de más, el excedente se absorbe suavemente entre los días que quedan del período, sin bloqueos ni culpa.
+- **Carga rápida en lenguaje natural:** Permite registrar movimientos cotidianos escribiendo frases simples (por ejemplo, `15mil café`) y recalcula el margen al instante.
+- **Gestión de fijos y ahorros:** Apartado claro de compromisos mensuales y metas de ahorro para proteger el dinero que no debe tocarse.
+- **Fluxy (acompañante visual):** Mascota interactiva que refleja el ritmo de gasto diario de manera amable y sin juicios.
+- **Radar preventivo (GPS + OpenStreetMap):** Consulta comercios y shoppings reales alrededor de tu ubicación mediante Overpass API. Si permanecés en una zona comercial, Fluxy envía una pausa consciente adaptada a tu margen del día (*luz verde*, *pausa consciente* o *modo escudo*).
+- **Respaldo local y tema dual:** Persistencia automática en `localStorage`, exportación/importación de respaldos en JSON y diseño Bento UI en modo claro y oscuro.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
 
+## Stack tecnológico
 
+- **Frontend:** React + Vite
+- **Estilos:** CSS modular (arquitectura Bento UI responsive, soporte móvil/desktop y tema claro/oscuro)
+- **Iconografía:** Lucide React + mascota vectorial personalizada (`Fluxy`)
+- **Geolocalización y datos reales:** API nativa `navigator.geolocation` + Overpass API (OpenStreetMap)
+- **Despliegue:** Vercel
+
+---
+
+## Estructura del proyecto 
+
+```text
+src/
+├── components/
+│   ├── layout/        # Navegación inferior flotante (BottomNav)
+│   ├── onboarding/    # Configuración inicial de saldo y fecha de cobro
+│   ├── radar/         # Banner de alerta contextual y diálogo de Fluxy
+│   └── Tabs/          # Vistas principales: Hoy, Fijos, Ahorros, Ajustes y FluxyBuddy
+├── hooks/             # Lógica de Radar geolocalizado (useTemptationRadar)
+├── styles/            # Hojas de estilo modulares (nav, onboarding, radar, cards, forms)
+└── utils/             # Cálculo de margen diario, fechas y formato monetario (ARS)
